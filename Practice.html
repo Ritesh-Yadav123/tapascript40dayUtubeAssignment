@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1> TIMER </h1>
+  <div id="timer">
+
+  </div>
+  <button id="stop" onclick="stopTime()">Stop</button>
+  <button id="start" onclick="time()">Start</button>
+<script>
+  const hello=setInterval(time,1000);
+
+  function stopTime(){
+    clearTimeout(hello);
+  }
+  function time(){
+    const x=new Date();
+    display(x.toLocaleTimeString());
+  }
+  function display(x){
+    document.querySelector('#timer').innerHTML=x;
+  }
+</script>
+</body>
+</html>

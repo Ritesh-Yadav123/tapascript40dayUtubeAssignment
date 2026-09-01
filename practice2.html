@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Dom</title>
+  </head>
+  <body>
+    <h1>Learning Dom</h1>
+    <input
+      id="input"
+      type="text"
+      name="text"
+      placeholder="Enter the name to filter"
+      onkeyup="searchFruits()"
+    />
+    <ul id="fruits">
+      <li>Apple</li>
+      <li>mango</li>
+      <li>GRAPES</li>
+      <li>Jackfruits</li>
+      <li>Guava</li>
+    </ul>
+    <script>
+      function searchFruits() {
+        const input = document.querySelector("#input").value.toLowerCase();
+        const fruits = document.querySelectorAll("#fruits li");
+
+        fruits.forEach((item)=>{
+            if(item.innerText.toLowerCase().includes(input)){
+                item.style.backgroundColor='red';
+            }
+            else{
+                item.style.backgroundColor='';
+            }
+        })
+      }
+    </script>
+  </body>
+</html>

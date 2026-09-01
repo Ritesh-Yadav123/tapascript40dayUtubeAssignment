@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      h1 {
+        text-align: center;
+      }
+      button {
+        margin: auto;
+        display: block;
+      }
+      .dark {
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>The page is in Day Mode</h1>
+    <button onclick="changeTheme()">changeTheme</button>
+
+    <script>
+      function changeTheme() {
+        document.body.classList.toggle("dark");
+        if (document.body.classList.contains('dark')) {
+          document.querySelector('h1').innerText = "The page is in Night Mode";
+        }
+        else{
+            document.querySelector('h1').innerText = "The page is in Day Mode";
+        }
+      }
+    </script>
+  </body>
+</html>

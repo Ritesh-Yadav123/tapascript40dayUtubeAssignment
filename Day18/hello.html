@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Question 1</title>
+  </head>
+  <body>
+    <div id="demo"></div>
+
+    <script>
+      const demo = document.getElementById("demo");
+      const form = document.createElement("form");
+      demo.appendChild(form);
+
+      const select = document.createElement("select");
+      const textOption = document.createElement("option");
+      textOption.setAttribute("id", "text");
+      textOption.textContent = "text";
+
+      const emailOption = document.createElement("option");
+      emailOption.setAttribute("id", "email");
+      emailOption.textContent = "email";
+
+      const numberOption = document.createElement("option");
+      numberOption.setAttribute("id", "number");
+      numberOption.textContent = "number";
+
+      select.appendChild(emailOption);
+      select.appendChild(textOption);
+      select.appendChild(numberOption);
+
+      form.appendChild(select);
+
+      // input
+
+      const input = document.createElement("input");
+
+      input.setAttribute("type", "text");
+      input.setAttribute("placeholder", "Enter text");
+      input.setAttribute("id", "dynamicInput");
+
+      form.appendChild(input);
+
+      select.addEventListener("change", function () {
+        input.setAttribute("type", select.value);
+
+        if (select.value === "text") {
+          input.setAttribute("placeholder", "Enter text");
+        }
+        if (select.value === "email") {
+          input.setAttribute("placeholder", "Enter email");
+        }
+        if (select.value === "number") {
+          input.setAttribute("placeholder", "Enter number");
+        }
+      });
+
+      SubmitBtn = document.createElement("button");
+      SubmitBtn.innerText = "submit";
+      form.appendChild(SubmitBtn);
+
+      resetBtn = document.createElement("button");
+      resetBtn.setAttribute('type','reset')
+      resetBtn.innerText = "Reset";
+      form.appendChild(resetBtn);
+
+
+      form.addEventListener('submit',(e)=>{
+        e.preventDefault()
+        const data={
+            inputType:select.value,
+            Value:input.value
+        }
+        console.log(data)
+      })
+    </script>
+  </body>
+</html>
