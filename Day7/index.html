@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>gussing game</h1>
+
+    <script>
+          user=prompt(" Enter rock, scissor, paper ");
+          user.toLowerCase();
+          options=["rock", "scissor", "paper"];
+          computer=options[Math.floor(Math.random()*3)]
+
+        if(user.toLowerCase()===computer.toLowerCase()){
+              alert("Match Draw ")
+          }
+
+        else if(
+        (user.toLowerCase() === "rock" && computer === "scissor") ||
+        (user.toLowerCase()  === "scissor" && computer === "Paper") ||
+        (user.toLowerCase()  === "Paper" && computer === "rock")){
+            alert(" Player is winner ")
+        }
+        else{
+            alert("Computer is Winner ")
+        }
+    </script>
+  </body>
+</html>

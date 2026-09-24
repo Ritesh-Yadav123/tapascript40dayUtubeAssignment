@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Parts</title>
+</head>
+<body>
+
+    <h1> </h1>
+    <script>
+        function createButton(){
+            let count=0;
+
+            const button=document.createElement('button');
+            button.innerText="Click Me";
+            button.addEventListener("click",()=>{
+                count++;
+                document.getElementsByTagName("h1")[0].innerText=`You have clicked ${count} times`;
+                console.log("value is ", count);
+            })
+            document.body.appendChild(button)
+        }
+        createButton();
+    </script>
+</body>
+</html>

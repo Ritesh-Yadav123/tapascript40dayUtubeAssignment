@@ -117,3 +117,59 @@
 // for(let {name,address,age} of users){
 //     console.log(name, address, age);
 // }
+
+
+
+// 4. Write a function createMultiplier(multiplier) that returns another function to multiply numbers.
+
+// function createMultiplier(multiplier){
+//     return function result(number){
+//         return number*multiplier;
+//     }
+// }
+
+// const double=createMultiplier(4);
+// const triple=createMultiplier(4);
+
+// console.log(double(2))
+// console.log(triple(3))
+
+
+
+//6 . Write a function factory of counter to increment, 
+// decrement, and reset a counter. Use closure to refer the count
+//  value across the functuions.
+
+
+function createCounter(){
+    count=0
+    return{
+        increment:function(){
+            count++;
+            return count;
+        },
+        decrement:function(){
+            count--;
+            return count;
+        },
+        reset:function(){
+            count=0;
+            return count;
+        }
+    }
+}
+
+
+const inner=createCounter()
+console.log(inner.increment())
+console.log(inner.increment())
+console.log(inner.increment())
+
+console.log(inner.decrement())
+console.log(inner.decrement())
+console.log(inner.reset())
+
+console.log(inner.decrement())
+
+
+
