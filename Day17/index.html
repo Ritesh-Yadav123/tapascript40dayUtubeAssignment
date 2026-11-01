@@ -1,6 +1,5 @@
 <!-- 1 -->
 
-
 <!-- <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,9 +25,6 @@
     </script>
 </body>
 </html> -->
-
-
-
 
 <!-- 2. -->
 <!-- 
@@ -58,13 +54,9 @@
 </body>
 </html> -->
 
-
-
-
 <!-- 3. -->
 
 <!-- theriotically -->
-
 
 <!-- 4 -->
 <!-- 
@@ -95,8 +87,26 @@
 </body>
 </html> -->
 
+<!-- 5. -->
 
+<!doctype html>
+<html>
+  <body>
+    <a href="https://google.com">Google</a>
+    <a href="https://youtube.com">YouTube</a>
+    <a href="https://google.com">Google Again</a>
+    <a href="https://github.com">GiHub</a>
 
+    <p id="result"></p>
 
+    <script>
+      const res = document.querySelector("#result");
+      const links = document.querySelectorAll("a");
 
+      const set = new Set([...links].map((link) => link.href));
+
+      res.innerText = set.size;
+    </script>
+  </body>
+</html>
 
