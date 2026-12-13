@@ -1,0 +1,37 @@
+<!-- 2. Add, delete, and search rows in a dynamic table
+A form to add rows (Name, Age, Role).
+Each row should have a “Delete” button to remove it.
+Add a search input that filters the rows by name.
+Use insertRow, deleteRow, and textContent/innerText. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question No. 3</title>
+    <style>
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+        }
+        #search{
+            margin-top: 45px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="head">ADD DETAILS</h1>
+    <form action="">
+        <input type="text" name="" id="name" placeholder="Enter name">
+        <input type="number" name="" id="age" placeholder="Enter age">
+        <input type="text" name="" id="role" placeholder="enter role">
+        <input type="submit" value="SUBMIT DETAILS">
+    </form>
+<div id="submited">
+    <input type="search" name="" id="search" placeholder="Search name here">
+</div>
+</body>
+</html>
