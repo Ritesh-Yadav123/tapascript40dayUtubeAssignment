@@ -4,34 +4,78 @@ Each row should have a “Delete” button to remove it.
 Add a search input that filters the rows by name.
 Use insertRow, deleteRow, and textContent/innerText. -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Question No. 3</title>
     <style>
-        form{
-            display: flex;
-            flex-direction: column;
-            gap: 23px;
-        }
-        #search{
-            margin-top: 45px;
-            width: 100%;
-        }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 23px;
+      }
+      #search {
+        margin-top: 45px;
+        width: 100%;
+      }
+
+      table {
+        background-color: red;
+        width: 100%;
+      }
+      tr>* {
+        border: 1px solid black;
+        text-align: center;
+        border-collapse: collapse;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <h1 id="head">ADD DETAILS</h1>
     <form action="">
-        <input type="text" name="" id="name" placeholder="Enter name">
-        <input type="number" name="" id="age" placeholder="Enter age">
-        <input type="text" name="" id="role" placeholder="enter role">
-        <input type="submit" value="SUBMIT DETAILS">
+      <input type="text" name="" id="name" placeholder="Enter name" />
+      <input type="number" name="" id="age" placeholder="Enter age" />
+      <input type="text" name="" id="role" placeholder="enter role" />
+      <input type="submit" id="sub" value="SUBMIT DETAILS" />
     </form>
-<div id="submited">
-    <input type="search" name="" id="search" placeholder="Search name here">
-</div>
-</body>
+    <div id="submitted">
+      <input type="search" name="" id="search" placeholder="Search name here" />
+      <table>
+        <tr>
+          <th>NAME</th>
+          <th>Age</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>Ritesh</td>
+          <td>23</td>
+          <td>Software Engineer</td>
+          <td><button>Delete</button></td>
+        </tr>
+      </table>
+    </div>
+
+    <script>
+      //   const submitted=document.querySelector("#submitted");
+      const subBtn = document.querySelector("#sub");
+      const table = document.querySelector("table");
+      const name = document.querySelector("#name");
+      const age = document.querySelector("#age");
+      const role = document.querySelector("#role");
+      subBtn.addEventListener("click", (e) => {
+        event.preventDefault();
+        table.innerHTML += `
+          <tr>
+          <td>${name.value}</td>
+          <td>${age.value}</td>
+          <td>${role.value}</td>
+          <td><button>Delete</button><td>
+        </tr>
+        `;
+      });
+    </script>
+  </body>
 </html>
